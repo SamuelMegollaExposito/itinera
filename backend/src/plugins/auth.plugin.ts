@@ -31,6 +31,17 @@ async function authPlugin(app: FastifyInstance, options: AuthPluginOptions): Pro
       throw new UnauthorizedError('Invalid or expired token');
     }
   });
+
+  // Public endpoints that personalise the response when a token is present
+  // (e.g. "liked by me" flags in the feed). A *present but invalid* token is still rejected.
+  app.decorate('optionalAuthenticate', async (request) => {
+    if (!request.headers.authorization) return;
+    try {
+      await request.jwtVerify();
+    } catch {
+      throw new UnauthorizedError('Invalid or expired token');
+    }
+  });
 }
 
 export default fp(authPlugin, { name: 'auth-plugin' });

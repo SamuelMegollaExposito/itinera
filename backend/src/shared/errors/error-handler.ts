@@ -1,4 +1,5 @@
 import type { FastifyError, FastifyReply, FastifyRequest } from 'fastify';
+import { Prisma } from '@prisma/client';
 import { ZodError } from 'zod';
 import { AppError } from './app-error';
 
@@ -36,6 +37,17 @@ export function errorHandler(
         error.issues.map((issue) => ({ path: issue.path.join('.'), message: issue.message })),
       ),
     );
+  }
+
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    // P2002: unique constraint violated (e.g. two concurrent sign-ups with the same email).
+    if (error.code === 'P2002') {
+      return reply.status(409).send(toBody('CONFLICT', 'Resource already exists'));
+    }
+    // P2025: record to update/delete was not found (e.g. deleted concurrently).
+    if (error.code === 'P2025') {
+      return reply.status(404).send(toBody('NOT_FOUND', 'Resource not found'));
+    }
   }
 
   const fastifyError = error as FastifyError;

@@ -88,6 +88,10 @@ model Trip {
   forkedFromId     String?        @map("forked_from_id")
   /// Author of the very first trip in a fork chain, kept for attribution.
   originalAuthorId String?        @map("original_author_id")
+  /// Denormalised number of days, used by the duration filter of the feeds.
+  durationDays     Int            @default(0) @map("duration_days")
+  /// Denormalised sum of activity estimated costs, used by budget filters and cards.
+  estimatedTotal   Decimal        @default(0) @map("estimated_total") @db.Decimal(10, 2)
   likesCount       Int            @default(0) @map("likes_count")
   forksCount       Int            @default(0) @map("forks_count")
   commentsCount    Int            @default(0) @map("comments_count")
@@ -105,6 +109,7 @@ model Trip {
   comments       Comment[]
 
   @@index([visibility, createdAt(sort: Desc), id])
+  @@index([visibility, likesCount(sort: Desc)])
   @@index([ownerId])
   @@index([destination])
   @@map("trips")

@@ -1,6 +1,8 @@
 import { PrismaClient } from '@prisma/client';
 import type { Prisma } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { deepCopyTrip } from '../../modules/trips/fork.service';
+import { refreshTripAggregates } from '../../modules/trips/trip-aggregates';
 import {
   DEMO_PASSWORD,
   seedComments,
@@ -11,6 +13,8 @@ import {
   seedTrips,
   seedUsers,
 } from './seed-data';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * @description Populates an empty database with demo users, trips, social graph and interactions.
@@ -53,11 +57,13 @@ export async function seed(prisma: PrismaClient, options: { reset: boolean }): P
 
       // 3. Trips with nested days and activities (one nested write per trip).
       const tripIds = new Map<string, string>();
-      for (const trip of seedTrips) {
+      for (const [index, trip] of seedTrips.entries()) {
         const ownerId = userId(trip.owner);
         const created = await tx.trip.create({
           data: {
             ownerId,
+            // Stagger publication dates (2 days apart) so the feed has a natural order.
+            createdAt: new Date(Date.now() - (seedTrips.length - index + 1) * 2 * DAY_MS),
             title: trip.title,
             summary: trip.summary,
             destination: trip.destination,
@@ -88,13 +94,14 @@ export async function seed(prisma: PrismaClient, options: { reset: boolean }): P
             },
           },
         });
+        await refreshTripAggregates(tx, created.id);
         tripIds.set(trip.key, created.id);
       }
       const tripId = (key: string): string => mustGet(tripIds, key, 'trip');
 
-      // 4. Forks: deep copies attributed to the original author.
+      // 4. Forks: same deep-copy routine as the API's fork use case.
       for (const [forker, sourceKey, title] of seedForks) {
-        await forkInTransaction(tx, tripId(sourceKey), userId(forker), title);
+        await deepCopyTrip(tx, tripId(sourceKey), userId(forker), { title, visibility: 'PUBLIC' });
       }
 
       // 5. Likes, favourites and comments + denormalised counters.
@@ -130,71 +137,6 @@ export async function seed(prisma: PrismaClient, options: { reset: boolean }): P
     `[seed] Inserted ${seedUsers.length} users and ${seedTrips.length + seedForks.length} trips.`,
   );
   return true;
-}
-
-/**
- * @description Deep-copies a trip (days + activities) for another user inside an
- * existing transaction. Mirrors the API's fork use case so seeded forks are realistic.
- * @param tx - Interactive transaction client.
- * @param sourceTripId - Trip being forked.
- * @param newOwnerId - User that will own the copy.
- * @param title - Title of the copy.
- * @returns The id of the new trip.
- */
-async function forkInTransaction(
-  tx: Prisma.TransactionClient,
-  sourceTripId: string,
-  newOwnerId: string,
-  title: string,
-): Promise<string> {
-  const source = await tx.trip.findUniqueOrThrow({
-    where: { id: sourceTripId },
-    include: { days: { include: { activities: true } } },
-  });
-
-  const copy = await tx.trip.create({
-    data: {
-      ownerId: newOwnerId,
-      title,
-      summary: source.summary,
-      destination: source.destination,
-      country: source.country,
-      coverImageUrl: source.coverImageUrl,
-      startDate: source.startDate,
-      targetBudget: source.targetBudget,
-      currency: source.currency,
-      visibility: 'PUBLIC',
-      tags: source.tags,
-      forkedFromId: source.id,
-      originalAuthorId: source.originalAuthorId ?? source.ownerId,
-      collaborators: { create: { userId: newOwnerId, role: 'OWNER' } },
-      days: {
-        create: source.days.map((day) => ({
-          dayNumber: day.dayNumber,
-          title: day.title,
-          notes: day.notes,
-          activities: {
-            create: day.activities.map((a) => ({
-              title: a.title,
-              category: a.category,
-              startTime: a.startTime,
-              endTime: a.endTime,
-              locationName: a.locationName,
-              latitude: a.latitude,
-              longitude: a.longitude,
-              notes: a.notes,
-              estimatedCost: a.estimatedCost,
-              actualCost: null,
-              position: a.position,
-            })),
-          },
-        })),
-      },
-    },
-  });
-
-  await tx.trip.update({ where: { id: source.id }, data: { forksCount: { increment: 1 } } });
-  return copy.id;
 }
 
 /** Deletes all rows, children first, to respect foreign keys. */

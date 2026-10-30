@@ -1,7 +1,9 @@
 import type { FastifyInstance } from 'fastify';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { PrismaClient } from '@prisma/client';
 import { buildApp } from '../src/app';
+import { InMemoryCache } from '../src/shared/cache/cache';
 import { FakePasswordHasher, InMemoryUserRepository } from './helpers/in-memory-user.repository';
 
 describe('Auth routes', () => {
@@ -15,6 +17,11 @@ describe('Auth routes', () => {
         JWT_EXPIRES_IN: '1h',
         CORS_ORIGIN: 'http://localhost:5173',
       },
+      // Prisma connects lazily: this client is never used because auth runs on the fake repository.
+      prisma: new PrismaClient({
+        datasources: { db: { url: 'postgresql://u:p@localhost:1/none' } },
+      }),
+      cache: new InMemoryCache(),
       userRepository: new InMemoryUserRepository(),
       passwordHasher: new FakePasswordHasher(),
       healthProbes: { database: async () => true },

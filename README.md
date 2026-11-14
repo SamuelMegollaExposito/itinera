@@ -11,7 +11,25 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The API is served at `http://localhost:4100/api` (health check: `/api/health`).
+| Service  | URL                                                       |
+| -------- | --------------------------------------------------------- |
+| Web app  | `http://localhost:8180`                                   |
+| REST API | `http://localhost:4100/api` (health check: `/api/health`) |
+
+The web container (nginx) serves the React build and proxies `/api` to the backend, so the
+browser only ever talks to one origin.
+
+### Frontend development
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev        # http://localhost:5173, proxies /api to http://localhost:4100
+```
+
+Stack: React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, @dnd-kit
+(drag & drop), react-leaflet + OpenStreetMap (maps), Recharts (budget charts), Lucide icons.
 
 ### Demo credentials
 
@@ -62,4 +80,7 @@ cd backend
 npm test                                    # unit tests (integration tests are skipped)
 docker compose exec postgres createdb -U itinera itinera_test
 TEST_DATABASE_URL="postgresql://itinera:itinera@localhost:5440/itinera_test?schema=public" npm test
+
+cd ../frontend
+npm test                                    # Vitest + Testing Library (jsdom)
 ```

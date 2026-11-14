@@ -1,6 +1,6 @@
 {
   "name": "@itinera/backend",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Itinera REST API: trips, itineraries, budgets and social graph.",
   "type": "commonjs",

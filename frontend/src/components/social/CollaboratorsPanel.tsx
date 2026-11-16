@@ -50,7 +50,7 @@ export function CollaboratorsPanel({ trip }: { trip: TripView }) {
 
   if (trip.viewer.role === null) {
     return (
-      <p className="mx-auto max-w-xl rounded-2xl bg-white p-6 text-center text-sm text-ink-soft ring-1 ring-stone-200">
+      <p className="mx-auto max-w-xl rounded-2xl bg-card p-6 text-center text-sm text-ink-soft ring-1 ring-line">
         Only members of this trip can see who is planning it.
       </p>
     );
@@ -60,7 +60,7 @@ export function CollaboratorsPanel({ trip }: { trip: TripView }) {
     <div className="mx-auto max-w-2xl space-y-6">
       {trip.viewer.canManage && (
         <form
-          className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-stone-200/70"
+          className="rounded-3xl bg-card p-5 shadow-card ring-1 ring-line/70"
           onSubmit={(event) => {
             event.preventDefault();
             if (username.trim()) invite.mutate();
@@ -89,12 +89,14 @@ export function CollaboratorsPanel({ trip }: { trip: TripView }) {
             </Button>
           </div>
           {invite.error && (
-            <p className="mt-2 text-sm font-medium text-rose-600">{invite.error.message}</p>
+            <p className="mt-2 text-sm font-medium text-rose-600 dark:text-rose-300">
+              {invite.error.message}
+            </p>
           )}
         </form>
       )}
 
-      <ul className="divide-y divide-stone-100 rounded-3xl bg-white shadow-card ring-1 ring-stone-200/70">
+      <ul className="divide-y divide-subtle rounded-3xl bg-card shadow-card ring-1 ring-line/70">
         {members.isLoading
           ? Array.from({ length: 2 }, (_, i) => (
               <li key={i} className="p-4">
@@ -117,7 +119,7 @@ export function CollaboratorsPanel({ trip }: { trip: TripView }) {
                     </p>
                     <p className="text-xs text-ink-muted">{meta.description}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-bold text-ink-soft">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-subtle px-2.5 py-1 text-xs font-bold text-ink-soft">
                     <meta.icon className="h-3.5 w-3.5" /> {meta.label}
                   </span>
                   {canRemove && (

@@ -143,7 +143,7 @@ export function CreateTripModal({ open, onClose }: { open: boolean; onClose: () 
                   'relative aspect-square overflow-hidden rounded-xl ring-2 transition',
                   form.coverImageUrl === url
                     ? 'ring-brand-600'
-                    : 'ring-transparent hover:ring-stone-300',
+                    : 'ring-transparent hover:ring-line-strong',
                 )}
                 aria-pressed={form.coverImageUrl === url}
                 aria-label="Use this cover"
@@ -165,7 +165,7 @@ export function CreateTripModal({ open, onClose }: { open: boolean; onClose: () 
         {error && (
           <p
             role="alert"
-            className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700"
+            className="rounded-xl bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-700 dark:text-rose-300"
           >
             {error instanceof ApiError && Array.isArray(error.details)
               ? (error.details as { path: string; message: string }[])

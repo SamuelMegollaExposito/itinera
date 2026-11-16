@@ -9,9 +9,9 @@ export function Skeleton({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        'relative overflow-hidden rounded-lg bg-stone-200/70',
+        'relative overflow-hidden rounded-lg bg-line/70',
         'before:absolute before:inset-0 before:-translate-x-full before:animate-shimmer',
-        'before:bg-gradient-to-r before:from-transparent before:via-white/60 before:to-transparent',
+        'before:bg-gradient-to-r before:from-transparent before:via-white/60 dark:before:via-white/5 dark:before:via-white/5 before:to-transparent',
         className,
       )}
     />

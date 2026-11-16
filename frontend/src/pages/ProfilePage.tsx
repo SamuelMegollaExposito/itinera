@@ -64,9 +64,9 @@ export default function ProfilePage() {
           <Avatar name={p.displayName} src={p.avatarUrl} size="xl" className="ring-4" />
           <div className="flex-1 text-white">
             <h1 className="text-3xl font-extrabold">{p.displayName}</h1>
-            <p className="font-semibold text-brand-100">@{p.username}</p>
+            <p className="font-semibold text-white/75">@{p.username}</p>
             {p.bio && <p className="mt-2 max-w-xl text-white/90">{p.bio}</p>}
-            <div className="mt-3 flex flex-wrap gap-4 text-sm text-brand-100">
+            <div className="mt-3 flex flex-wrap gap-4 text-sm text-white/75">
               {p.homeCity && (
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-4 w-4" /> {p.homeCity}
@@ -100,7 +100,7 @@ export default function ProfilePage() {
           {stats.map((stat) => (
             <div key={stat.label} className="text-center text-white">
               <dd className="text-xl font-extrabold">{formatCount(stat.value)}</dd>
-              <dt className="text-xs font-semibold text-brand-100">{stat.label}</dt>
+              <dt className="text-xs font-semibold text-white/75">{stat.label}</dt>
             </div>
           ))}
         </dl>

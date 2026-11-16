@@ -10,10 +10,11 @@ const variants: Record<Variant, string> = {
   primary:
     'bg-brand-700 text-white shadow-sm hover:bg-brand-800 focus-visible:outline-brand-700 disabled:bg-brand-700/50',
   secondary:
-    'bg-white text-ink ring-1 ring-inset ring-stone-200 hover:bg-stone-50 hover:ring-stone-300 shadow-sm',
-  ghost: 'text-ink-soft hover:bg-stone-100 hover:text-ink',
-  danger: 'bg-white text-rose-600 ring-1 ring-inset ring-rose-200 hover:bg-rose-50',
-  inverse: 'bg-white/90 text-ink backdrop-blur hover:bg-white shadow-sm',
+    'bg-card text-ink ring-1 ring-inset ring-line hover:bg-surface hover:ring-line-strong shadow-sm',
+  ghost: 'text-ink-soft hover:bg-subtle hover:text-ink',
+  danger:
+    'bg-card text-rose-600 dark:text-rose-300 ring-1 ring-inset ring-rose-200 hover:bg-rose-50 dark:hover:bg-rose-500/10',
+  inverse: 'bg-card/90 text-ink backdrop-blur hover:bg-card shadow-sm',
 };
 
 const sizes: Record<Size, string> = {

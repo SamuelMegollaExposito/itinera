@@ -38,9 +38,7 @@ export function DaySection(props: DaySectionProps) {
     <section
       className={cn(
         'scroll-mt-24 rounded-3xl p-4 transition sm:p-5',
-        selected
-          ? 'bg-white shadow-card ring-1 ring-brand-200'
-          : 'bg-white/60 ring-1 ring-stone-200/70',
+        selected ? 'bg-card shadow-card ring-1 ring-brand-200' : 'bg-card/60 ring-1 ring-line/70',
       )}
       aria-labelledby={`day-${day.id}`}
       id={`day-section-${day.id}`}
@@ -51,7 +49,7 @@ export function DaySection(props: DaySectionProps) {
           onClick={props.onSelect}
           className={cn(
             'flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-2xl text-center leading-none transition',
-            selected ? 'bg-brand-700 text-white' : 'bg-stone-100 text-ink hover:bg-brand-50',
+            selected ? 'bg-brand-700 text-white' : 'bg-subtle text-ink hover:bg-brand-50',
           )}
           aria-label={`Show day ${day.dayNumber} on the map`}
         >
@@ -72,7 +70,7 @@ export function DaySection(props: DaySectionProps) {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-lg p-2 text-ink-muted hover:bg-stone-100 hover:text-ink"
+              className="rounded-lg p-2 text-ink-muted hover:bg-subtle hover:text-ink"
               aria-label="Day options"
               aria-expanded={menuOpen}
             >
@@ -85,14 +83,14 @@ export function DaySection(props: DaySectionProps) {
                   onClick={() => setMenuOpen(false)}
                   aria-hidden
                 />
-                <div className="absolute right-0 z-20 mt-1 w-44 rounded-xl bg-white p-1 shadow-lift ring-1 ring-stone-200">
+                <div className="absolute right-0 z-20 mt-1 w-44 rounded-xl bg-card p-1 shadow-lift ring-1 ring-line">
                   <button
                     type="button"
                     onClick={() => {
                       setMenuOpen(false);
                       props.onDeleteDay();
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                   >
                     <Trash2 className="h-4 w-4" /> Delete day
                   </button>
@@ -127,7 +125,7 @@ export function DaySection(props: DaySectionProps) {
             />
           ))}
           {activities.length === 0 && (
-            <li className="flex h-16 list-none items-center justify-center rounded-2xl border border-dashed border-stone-300 text-sm text-ink-muted">
+            <li className="flex h-16 list-none items-center justify-center rounded-2xl border border-dashed border-line-strong text-sm text-ink-muted">
               {canEdit ? 'Drop an activity here or add one' : 'Free day — nothing planned'}
             </li>
           )}
@@ -138,7 +136,7 @@ export function DaySection(props: DaySectionProps) {
         <button
           type="button"
           onClick={props.onAdd}
-          className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
+          className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold text-brand-700 dark:text-brand-400 transition hover:bg-brand-50"
         >
           <Plus className="h-4 w-4" /> Add activity
         </button>

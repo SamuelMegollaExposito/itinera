@@ -1,7 +1,14 @@
+/**
+ * Semantic colour token backed by a CSS variable holding "R G B" channels, so Tailwind's
+ * opacity modifiers keep working (`bg-card/80` → `rgb(var(--card) / 0.8)`).
+ * The values live in `src/index.css` and change under the `.dark` class.
+ */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  // Dark mode is driven by a `dark` class on <html> (toggle arrives in v1.0.0).
+  // Dark mode is driven by a `dark` class on <html>, set by the ThemeProvider.
   darkMode: 'class',
   theme: {
     extend: {
@@ -10,10 +17,19 @@ export default {
       },
       colors: {
         // Brand: a deep lagoon teal, plus a warm coral accent for social actions.
+        // Neutral design tokens (light/dark values in src/index.css).
+        surface: token('surface'), // page background
+        card: token('card'), // cards, inputs, menus
+        subtle: token('subtle'), // hover and quiet fills
+        line: {
+          DEFAULT: token('line'), // borders and rings
+          strong: token('line-strong'),
+        },
         brand: {
-          50: '#effefb',
-          100: '#c8fff4',
-          200: '#91fee9',
+          // Soft tints are tokens too: a pale mint on light, a deep teal on dark.
+          50: token('brand-50'),
+          100: token('brand-100'),
+          200: token('brand-200'),
           300: '#53f5dc',
           400: '#1fe0c8',
           500: '#06c4af',
@@ -31,14 +47,14 @@ export default {
           600: '#ef4a1a',
         },
         ink: {
-          DEFAULT: '#14161a',
-          soft: '#4b5160',
-          muted: '#8a909c',
+          DEFAULT: token('ink'),
+          soft: token('ink-soft'),
+          muted: token('ink-muted'),
         },
       },
       boxShadow: {
-        card: '0 1px 2px rgba(16,24,40,.04), 0 4px 16px -4px rgba(16,24,40,.08)',
-        lift: '0 2px 4px rgba(16,24,40,.06), 0 16px 40px -12px rgba(16,24,40,.22)',
+        card: 'var(--shadow-card)',
+        lift: 'var(--shadow-lift)',
       },
       borderRadius: {
         '2xl': '1.125rem',

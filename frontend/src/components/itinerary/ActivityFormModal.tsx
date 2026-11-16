@@ -212,7 +212,7 @@ export function ActivityFormModal({
             </Button>
           </div>
           {results && (
-            <ul className="mt-2 max-h-48 overflow-y-auto rounded-xl ring-1 ring-stone-200">
+            <ul className="mt-2 max-h-48 overflow-y-auto rounded-xl ring-1 ring-line">
               {results.length === 0 && (
                 <li className="px-3 py-2 text-sm text-ink-muted">No places found.</li>
               )}
@@ -223,7 +223,7 @@ export function ActivityFormModal({
                     onClick={() => pick(place)}
                     className="flex w-full items-start gap-2 px-3 py-2 text-left text-sm hover:bg-brand-50"
                   >
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-700" />
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-400" />
                     <span className="line-clamp-2">{place.display_name}</span>
                   </button>
                 </li>
@@ -293,7 +293,7 @@ export function ActivityFormModal({
         {error && (
           <p
             role="alert"
-            className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700"
+            className="rounded-xl bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-700 dark:text-rose-300"
           >
             {error}
           </p>

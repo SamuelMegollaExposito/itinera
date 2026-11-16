@@ -38,13 +38,17 @@ export function Modal({
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-[1000] flex items-end justify-center p-0 sm:items-center sm:p-6">
-      <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        onClick={onClose}
+        aria-hidden
+      />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
         className={cn(
-          'relative max-h-[92vh] w-full animate-fade-up overflow-y-auto rounded-t-3xl bg-white p-6 shadow-lift sm:max-w-lg sm:rounded-3xl',
+          'relative max-h-[92vh] w-full animate-fade-up overflow-y-auto rounded-t-3xl bg-card p-6 shadow-lift sm:max-w-lg sm:rounded-3xl',
           className,
         )}
       >
@@ -55,7 +59,7 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-ink-muted hover:bg-stone-100 hover:text-ink"
+            className="rounded-lg p-1.5 text-ink-muted hover:bg-subtle hover:text-ink"
             aria-label="Close dialog"
           >
             <X className="h-5 w-5" />

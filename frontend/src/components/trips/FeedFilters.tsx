@@ -26,8 +26,8 @@ function Chip({
       className={cn(
         'shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold transition',
         active
-          ? 'bg-ink text-white shadow-sm'
-          : 'bg-white text-ink-soft ring-1 ring-inset ring-stone-200 hover:ring-stone-300 hover:text-ink',
+          ? 'bg-ink text-card shadow-sm'
+          : 'bg-card text-ink-soft ring-1 ring-inset ring-line hover:ring-line-strong hover:text-ink',
       )}
     >
       {children}
@@ -70,7 +70,7 @@ export function FeedFilters({ value, onChange }: FeedFiltersProps) {
           onChange={(event) => setText(event.target.value)}
           placeholder="Search destinations, countries or trips…"
           aria-label="Search trips"
-          className="h-14 w-full rounded-2xl border-0 bg-white pl-12 pr-4 text-base text-ink shadow-card ring-1 ring-inset ring-stone-200 placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-brand-600"
+          className="h-14 w-full rounded-2xl border-0 bg-card pl-12 pr-4 text-base text-ink shadow-card ring-1 ring-inset ring-line placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-brand-600"
         />
       </div>
 
@@ -91,7 +91,7 @@ export function FeedFilters({ value, onChange }: FeedFiltersProps) {
             {preset.label}
           </Chip>
         ))}
-        <span className="mx-1 h-5 w-px shrink-0 bg-stone-300" aria-hidden />
+        <span className="mx-1 h-5 w-px shrink-0 bg-line-strong" aria-hidden />
         {BUDGET_PRESETS.map((preset) => (
           <Chip
             key={preset.id}
@@ -107,7 +107,7 @@ export function FeedFilters({ value, onChange }: FeedFiltersProps) {
             {preset.label}
           </Chip>
         ))}
-        <span className="mx-1 h-5 w-px shrink-0 bg-stone-300" aria-hidden />
+        <span className="mx-1 h-5 w-px shrink-0 bg-line-strong" aria-hidden />
         {TAGS.map((tag) => (
           <Chip
             key={tag}
@@ -124,7 +124,7 @@ export function FeedFilters({ value, onChange }: FeedFiltersProps) {
               setText('');
               onChange({});
             }}
-            className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-coral-600 hover:bg-coral-50"
+            className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-coral-600 dark:text-coral-400 hover:bg-coral-50 dark:hover:bg-coral-500/10"
           >
             <X className="h-4 w-4" /> Clear
           </button>

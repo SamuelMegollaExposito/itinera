@@ -37,10 +37,8 @@ export function ActivityCardBody({
   return (
     <div
       className={cn(
-        'group/card flex items-stretch gap-3 rounded-2xl bg-white p-3 ring-1 transition',
-        highlighted
-          ? 'ring-2 ring-brand-500 shadow-card'
-          : 'ring-stone-200/80 hover:ring-stone-300',
+        'group/card flex items-stretch gap-3 rounded-2xl bg-card p-3 ring-1 transition',
+        highlighted ? 'ring-2 ring-brand-500 shadow-card' : 'ring-line/80 hover:ring-line-strong',
         overlay && 'rotate-[1.5deg] shadow-lift ring-2 ring-brand-500',
       )}
     >
@@ -52,7 +50,7 @@ export function ActivityCardBody({
         >
           {index + 1}
         </span>
-        <span className="w-px flex-1 bg-stone-200" aria-hidden />
+        <span className="w-px flex-1 bg-line" aria-hidden />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
@@ -90,7 +88,9 @@ export function ActivityCardBody({
               <p
                 className={cn(
                   'text-[11px] font-semibold',
-                  overActual ? 'text-rose-600' : 'text-emerald-600',
+                  overActual
+                    ? 'text-rose-600 dark:text-rose-300'
+                    : 'text-emerald-600 dark:text-emerald-300',
                 )}
               >
                 spent {formatMoney(activity.actualCost, currency)}
@@ -106,14 +106,14 @@ export function ActivityCardBody({
             <button
               type="button"
               onClick={() => onEdit(activity)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-stone-100 hover:text-ink"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-subtle hover:text-ink"
             >
               <Pencil className="h-3.5 w-3.5" /> Edit
             </button>
             <button
               type="button"
               onClick={() => onDelete(activity)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-rose-50 hover:text-rose-600"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-ink-soft hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300"
             >
               <Trash2 className="h-3.5 w-3.5" /> Remove
             </button>
@@ -159,7 +159,7 @@ export function ActivityCard(props: ActivityCardProps) {
               ref={setActivatorNodeRef}
               {...attributes}
               {...listeners}
-              className="-ml-1 flex w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-stone-300 hover:bg-stone-100 hover:text-ink-soft active:cursor-grabbing"
+              className="-ml-1 flex w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-line-strong hover:bg-subtle hover:text-ink-soft active:cursor-grabbing"
               aria-label={`Drag ${activity.title}`}
             >
               <GripVertical className="h-4 w-4" />

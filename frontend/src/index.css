@@ -10,9 +10,49 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * Design tokens as "R G B" channels (see tailwind.config.js → token()).
+   * Components only use semantic names (bg-card, text-ink, ring-line), so the
+   * whole UI switches theme by changing these variables under `.dark`.
+   */
+  :root {
+    color-scheme: light;
+    --surface: 250 250 249;
+    --card: 255 255 255;
+    --subtle: 245 245 244;
+    --line: 231 229 228;
+    --line-strong: 214 211 209;
+    --ink: 20 22 26;
+    --ink-soft: 75 81 96;
+    --ink-muted: 125 131 143;
+    --brand-50: 239 254 251;
+    --brand-100: 200 255 244;
+    --brand-200: 145 254 233;
+    --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px -4px rgb(16 24 40 / 0.08);
+    --shadow-lift: 0 2px 4px rgb(16 24 40 / 0.06), 0 16px 40px -12px rgb(16 24 40 / 0.22);
+  }
+  .dark {
+    color-scheme: dark;
+    --surface: 13 15 19;
+    --card: 23 26 33;
+    --subtle: 32 36 45;
+    --line: 42 47 58;
+    --line-strong: 60 66 80;
+    --ink: 238 240 243;
+    --ink-soft: 180 186 198;
+    --ink-muted: 134 141 154;
+    --brand-50: 10 44 41;
+    --brand-100: 14 64 59;
+    --brand-200: 18 94 86;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px -4px rgb(0 0 0 / 0.5);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 16px 40px -12px rgb(0 0 0 / 0.7);
+  }
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-ink transition-colors duration-200;
   }
   ::selection {
     @apply bg-brand-200 text-brand-950;
@@ -31,7 +71,29 @@
     @apply font-sans;
   }
   .leaflet-control-attribution {
-    @apply !bg-white/80 !text-[10px] backdrop-blur;
+    @apply !bg-card/80 !text-[10px] !text-ink-soft backdrop-blur;
+  }
+  .leaflet-control-attribution a {
+    @apply !text-brand-700 dark:!text-brand-400;
+  }
+  /* OpenStreetMap has no dark tiles: invert them and rotate the hue back so water stays blue. */
+  .dark .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
+  }
+  .dark .leaflet-bar a {
+    @apply border-line bg-card text-ink;
+  }
+}
+
+/* Respect the OS "reduce motion" setting: no fades, slides or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

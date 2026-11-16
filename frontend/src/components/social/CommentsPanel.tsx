@@ -46,7 +46,7 @@ export function CommentsPanel({ tripId }: { tripId: string }) {
     <div className="mx-auto max-w-2xl space-y-6">
       {user ? (
         <form
-          className="flex gap-3 rounded-3xl bg-white p-4 shadow-card ring-1 ring-stone-200/70"
+          className="flex gap-3 rounded-3xl bg-card p-4 shadow-card ring-1 ring-line/70"
           onSubmit={(event) => {
             event.preventDefault();
             if (body.trim()) add.mutate(body.trim());
@@ -70,8 +70,11 @@ export function CommentsPanel({ tripId }: { tripId: string }) {
           </div>
         </form>
       ) : (
-        <p className="rounded-2xl bg-white p-4 text-center text-sm text-ink-soft ring-1 ring-stone-200">
-          <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+        <p className="rounded-2xl bg-card p-4 text-center text-sm text-ink-soft ring-1 ring-line">
+          <Link
+            to="/login"
+            className="font-semibold text-brand-700 dark:text-brand-400 hover:underline"
+          >
             Log in
           </Link>{' '}
           to join the conversation.
@@ -89,10 +92,7 @@ export function CommentsPanel({ tripId }: { tripId: string }) {
       ) : (
         <ul className="space-y-3">
           {items.map((comment) => (
-            <li
-              key={comment.id}
-              className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-stone-200/70"
-            >
+            <li key={comment.id} className="flex gap-3 rounded-2xl bg-card p-4 ring-1 ring-line/70">
               <Link to={`/u/${comment.author.username}`}>
                 <Avatar
                   name={comment.author.displayName}
@@ -112,7 +112,7 @@ export function CommentsPanel({ tripId }: { tripId: string }) {
                   {comment.canDelete && (
                     <button
                       onClick={() => remove.mutate(comment.id)}
-                      className="ml-auto rounded-lg p-1 text-ink-muted hover:bg-rose-50 hover:text-rose-600"
+                      className="ml-auto rounded-lg p-1 text-ink-muted hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-300"
                       aria-label="Delete comment"
                     >
                       <Trash2 className="h-3.5 w-3.5" />

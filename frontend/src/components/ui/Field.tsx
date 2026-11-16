@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn';
 
 /** Shared classes so every form control looks identical. */
 export const controlClass =
-  'block w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm ring-1 ring-inset ring-stone-200 placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-brand-600 transition';
+  'block w-full rounded-xl border-0 bg-card px-3.5 py-2.5 text-sm text-ink shadow-sm ring-1 ring-inset ring-line placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-brand-600 transition';
 
 /** @description Label + control + optional hint/error wrapper. */
 export function Field({
@@ -30,7 +30,9 @@ export function Field({
       <span className="mb-1.5 block text-sm font-semibold text-ink">{label}</span>
       {children}
       {error ? (
-        <span className="mt-1 block text-xs font-medium text-rose-600">{error}</span>
+        <span className="mt-1 block text-xs font-medium text-rose-600 dark:text-rose-300">
+          {error}
+        </span>
       ) : (
         hint && <span className="mt-1 block text-xs text-ink-muted">{hint}</span>
       )}

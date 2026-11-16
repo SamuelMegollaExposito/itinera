@@ -234,7 +234,7 @@ export function ItineraryBuilder({ trip }: { trip: TripView }) {
         {error && (
           <div
             role="alert"
-            className="flex items-center justify-between rounded-2xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"
+            className="flex items-center justify-between rounded-2xl bg-rose-50 dark:bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700 dark:text-rose-300"
           >
             {error}
             <button className="font-bold" onClick={() => setError(null)}>
@@ -298,7 +298,7 @@ export function ItineraryBuilder({ trip }: { trip: TripView }) {
         </DndContext>
 
         {trip.days.length === 0 && (
-          <p className="rounded-3xl border border-dashed border-stone-300 p-8 text-center text-ink-muted">
+          <p className="rounded-3xl border border-dashed border-line-strong p-8 text-center text-ink-muted">
             This trip has no days yet.
           </p>
         )}
@@ -322,8 +322,8 @@ export function ItineraryBuilder({ trip }: { trip: TripView }) {
               className={cn(
                 'inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold transition',
                 selectedDayId === 'all'
-                  ? 'bg-ink text-white'
-                  : 'bg-white text-ink-soft ring-1 ring-stone-200',
+                  ? 'bg-ink text-card'
+                  : 'bg-card text-ink-soft ring-1 ring-line',
               )}
             >
               <MapIcon className="h-3.5 w-3.5" /> All days
@@ -341,14 +341,14 @@ export function ItineraryBuilder({ trip }: { trip: TripView }) {
                   'shrink-0 rounded-full px-3 py-1.5 text-xs font-bold transition',
                   selectedDayId === day.id
                     ? 'bg-brand-700 text-white'
-                    : 'bg-white text-ink-soft ring-1 ring-stone-200',
+                    : 'bg-card text-ink-soft ring-1 ring-line',
                 )}
               >
                 Day {day.dayNumber}
               </button>
             ))}
           </div>
-          <div className="relative h-[340px] overflow-hidden rounded-3xl shadow-card ring-1 ring-stone-200 lg:h-[calc(100vh-9.5rem)]">
+          <div className="relative h-[340px] overflow-hidden rounded-3xl shadow-card ring-1 ring-line lg:h-[calc(100vh-9.5rem)]">
             <TripMap
               activities={visibleActivities}
               highlightedId={highlightedId}
@@ -356,8 +356,8 @@ export function ItineraryBuilder({ trip }: { trip: TripView }) {
               showRoute={selectedDayId !== 'all'}
             />
             {visibleActivities.length === 0 && (
-              <div className="pointer-events-none absolute inset-0 z-[400] flex items-center justify-center bg-white/60 backdrop-blur-[2px]">
-                <p className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-soft shadow-card">
+              <div className="pointer-events-none absolute inset-0 z-[400] flex items-center justify-center bg-card/60 backdrop-blur-[2px]">
+                <p className="rounded-full bg-card px-4 py-2 text-sm font-semibold text-ink-soft shadow-card">
                   No stops on this day yet
                 </p>
               </div>

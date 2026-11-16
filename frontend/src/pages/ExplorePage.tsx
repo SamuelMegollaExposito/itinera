@@ -75,7 +75,7 @@ function PopularStrip() {
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-extrabold text-ink">
+                <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-0.5 text-xs font-extrabold text-ink">
                   #{index + 1}
                 </span>
                 <div className="absolute inset-x-4 bottom-3 text-white">
@@ -115,7 +115,7 @@ export function ExplorePage({ feed = 'explore' }: { feed?: 'explore' | 'followin
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6 sm:pt-12">
       <header className="mb-8 max-w-3xl animate-fade-up">
-        <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-800">
+        <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-800 dark:text-brand-400">
           {feed === 'explore' ? (
             <Compass className="h-3.5 w-3.5" />
           ) : (
@@ -126,7 +126,8 @@ export function ExplorePage({ feed = 'explore' }: { feed?: 'explore' | 'followin
         <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
           {feed === 'explore' ? (
             <>
-              Real itineraries, <span className="text-brand-700">real budgets.</span>
+              Real itineraries,{' '}
+              <span className="text-brand-700 dark:text-brand-400">real budgets.</span>
             </>
           ) : (
             'Fresh plans from people you follow'
@@ -234,7 +235,7 @@ export function ExplorePage({ feed = 'explore' }: { feed?: 'explore' | 'followin
             <h2 className="text-2xl font-extrabold sm:text-3xl">
               Plan your next trip with friends
             </h2>
-            <p className="mt-2 text-brand-100">
+            <p className="mt-2 text-white/75">
               Drag-and-drop itineraries, a live map and a budget that warns you before you
               overspend.
             </p>

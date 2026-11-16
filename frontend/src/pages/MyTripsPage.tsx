@@ -52,7 +52,7 @@ export default function MyTripsPage() {
         </Button>
       </div>
 
-      <div className="mb-6 inline-flex rounded-xl bg-stone-200/60 p-1" role="tablist">
+      <div className="mb-6 inline-flex rounded-xl bg-line/60 p-1" role="tablist">
         {(
           [
             ['trips', 'Planning', Map],
@@ -66,7 +66,7 @@ export default function MyTripsPage() {
             onClick={() => setTab(id)}
             className={cn(
               'inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-semibold transition',
-              tab === id ? 'bg-white text-ink shadow-sm' : 'text-ink-soft hover:text-ink',
+              tab === id ? 'bg-card text-ink shadow-sm' : 'text-ink-soft hover:text-ink',
             )}
           >
             <Icon className="h-4 w-4" /> {label}

@@ -126,11 +126,11 @@ function TripHeader({ trip }: { trip: TripView }) {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="-mt-px flex flex-col gap-4 border-b border-stone-200 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="-mt-px flex flex-col gap-4 border-b border-line py-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-1">
             {trip.forkedFrom && (
               <p className="inline-flex items-center gap-1.5 text-sm text-ink-soft">
-                <GitFork className="h-4 w-4 text-brand-700" /> Forked from{' '}
+                <GitFork className="h-4 w-4 text-brand-700 dark:text-brand-400" /> Forked from{' '}
                 <Link
                   to={`/trips/${trip.forkedFrom.id}`}
                   className="font-semibold text-ink hover:underline"
@@ -158,7 +158,7 @@ function TripHeader({ trip }: { trip: TripView }) {
                   <Link
                     key={tag}
                     to={`/?tag=${encodeURIComponent(tag)}`}
-                    className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-ink-soft hover:bg-brand-50 hover:text-brand-800"
+                    className="rounded-full bg-subtle px-2.5 py-0.5 text-xs font-semibold text-ink-soft hover:bg-brand-50 hover:text-brand-800 dark:hover:text-brand-400"
                   >
                     #{tag}
                   </Link>
@@ -183,7 +183,10 @@ function TripHeader({ trip }: { trip: TripView }) {
               aria-label="Save trip"
             >
               <Bookmark
-                className={cn('h-4 w-4', favorite.favorited && 'fill-brand-700 text-brand-700')}
+                className={cn(
+                  'h-4 w-4',
+                  favorite.favorited && 'fill-brand-700 text-brand-700 dark:text-brand-400',
+                )}
               />
               {favorite.favorited ? 'Saved' : 'Save'}
             </Button>
@@ -228,7 +231,9 @@ function TripHeader({ trip }: { trip: TripView }) {
           </div>
         </div>
         {fork.error && (
-          <p className="mt-2 text-sm font-medium text-rose-600">{fork.error.message}</p>
+          <p className="mt-2 text-sm font-medium text-rose-600 dark:text-rose-300">
+            {fork.error.message}
+          </p>
         )}
       </div>
     </header>
@@ -291,7 +296,7 @@ export default function TripPage() {
       <TripHeader trip={trip} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <nav
-          className="scrollbar-none sticky top-16 z-[450] -mx-4 mb-6 flex gap-1 overflow-x-auto bg-stone-50/90 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0"
+          className="scrollbar-none sticky top-16 z-[450] -mx-4 mb-6 flex gap-1 overflow-x-auto bg-surface/90 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0"
           role="tablist"
           aria-label="Trip sections"
         >
@@ -304,8 +309,8 @@ export default function TripPage() {
               className={cn(
                 'inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition',
                 tab === item.id
-                  ? 'bg-ink text-white shadow-sm'
-                  : 'text-ink-soft hover:bg-white hover:text-ink',
+                  ? 'bg-ink text-card shadow-sm'
+                  : 'text-ink-soft hover:bg-card hover:text-ink',
               )}
             >
               <item.icon className="h-4 w-4" /> {item.label}
@@ -313,7 +318,7 @@ export default function TripPage() {
                 <span
                   className={cn(
                     'rounded-full px-1.5 text-[11px]',
-                    tab === item.id ? 'bg-white/20' : 'bg-stone-200',
+                    tab === item.id ? 'bg-white/20' : 'bg-line',
                   )}
                 >
                   {item.badge}

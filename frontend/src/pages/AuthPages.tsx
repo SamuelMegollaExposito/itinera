@@ -8,6 +8,7 @@ import { Logo } from '@/components/layout/Logo';
 import { Button } from '@/components/ui/Button';
 import { Field, Input } from '@/components/ui/Field';
 import { DEMO_CREDENTIALS } from '@/lib/constants';
+import { ThemeToggle } from '@/theme/ThemeToggle';
 
 const HERO_IMAGE =
   'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=70';
@@ -47,7 +48,10 @@ function AuthShell({
         </blockquote>
       </div>
       <div className="flex flex-col px-6 py-8 sm:px-12">
-        <Logo />
+        <div className="flex items-center justify-between">
+          <Logo />
+          <ThemeToggle />
+        </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
           <h1 className="text-3xl font-extrabold tracking-tight text-ink">{title}</h1>
           <p className="mb-8 mt-2 text-ink-soft">{subtitle}</p>
@@ -89,7 +93,10 @@ export function LoginPage() {
       subtitle={
         <>
           New to Itinera?{' '}
-          <Link to="/register" className="font-semibold text-brand-700 hover:underline">
+          <Link
+            to="/register"
+            className="font-semibold text-brand-700 dark:text-brand-400 hover:underline"
+          >
             Create an account
           </Link>
         </>
@@ -123,7 +130,7 @@ export function LoginPage() {
         {error && (
           <p
             role="alert"
-            className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700"
+            className="rounded-xl bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-700 dark:text-rose-300"
           >
             {error}
           </p>
@@ -133,8 +140,7 @@ export function LoginPage() {
         </Button>
       </form>
       <div className="my-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-        <span className="h-px flex-1 bg-stone-200" /> or{' '}
-        <span className="h-px flex-1 bg-stone-200" />
+        <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
       </div>
       <Button
         variant="secondary"
@@ -146,7 +152,7 @@ export function LoginPage() {
           void submit(DEMO_CREDENTIALS);
         }}
       >
-        <Sparkles className="h-4 w-4 text-brand-700" /> Try the demo account
+        <Sparkles className="h-4 w-4 text-brand-700 dark:text-brand-400" /> Try the demo account
       </Button>
     </AuthShell>
   );
@@ -186,7 +192,10 @@ export function RegisterPage() {
       subtitle={
         <>
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+          <Link
+            to="/login"
+            className="font-semibold text-brand-700 dark:text-brand-400 hover:underline"
+          >
             Log in
           </Link>
         </>
@@ -231,7 +240,7 @@ export function RegisterPage() {
         {error !== null && Object.keys(errors).length === 0 && (
           <p
             role="alert"
-            className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700"
+            className="rounded-xl bg-rose-50 dark:bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-700 dark:text-rose-300"
           >
             {error instanceof Error ? error.message : 'Registration failed'}
           </p>

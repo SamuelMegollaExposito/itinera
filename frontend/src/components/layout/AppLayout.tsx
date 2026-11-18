@@ -6,6 +6,7 @@ import { CreateTripModal } from '@/components/trips/CreateTripModal';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/cn';
+import { ThemeToggle } from '@/theme/ThemeToggle';
 import { Logo } from './Logo';
 
 const navItems = [
@@ -27,12 +28,14 @@ export function AppLayout() {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
       'inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition',
-      isActive ? 'bg-brand-50 text-brand-800' : 'text-ink-soft hover:bg-stone-100 hover:text-ink',
+      isActive
+        ? 'bg-brand-50 text-brand-800 dark:text-brand-400'
+        : 'text-ink-soft hover:bg-subtle hover:text-ink',
     );
 
   return (
     <div className="min-h-screen pb-20 md:pb-0">
-      <header className="sticky top-0 z-[500] border-b border-stone-200/70 bg-stone-50/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-[500] border-b border-line/70 bg-surface/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6">
           <Logo />
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -44,6 +47,7 @@ export function AppLayout() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
             {user ? (
               <>
                 <Button
@@ -91,7 +95,7 @@ export function AppLayout() {
         <Outlet />
       </main>
 
-      <footer className="mx-auto mt-16 hidden max-w-7xl border-t border-stone-200 px-6 py-8 text-sm text-ink-muted md:block">
+      <footer className="mx-auto mt-16 hidden max-w-7xl border-t border-line px-6 py-8 text-sm text-ink-muted md:block">
         <div className="flex items-center justify-between">
           <span>© {new Date().getFullYear()} Itinera · Plan trips together.</span>
           <span>Maps © OpenStreetMap contributors · Photos from Unsplash</span>
@@ -100,7 +104,7 @@ export function AppLayout() {
 
       {/* Mobile bottom navigation */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-[500] flex items-center justify-around border-t border-stone-200 bg-white/90 px-2 py-2 backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-[500] flex items-center justify-around border-t border-line bg-card/90 px-2 py-2 backdrop-blur-xl md:hidden"
         aria-label="Mobile"
       >
         {items.map((item) => (
@@ -111,7 +115,7 @@ export function AppLayout() {
             className={({ isActive }) =>
               cn(
                 'flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[11px] font-semibold',
-                isActive ? 'text-brand-700' : 'text-ink-muted',
+                isActive ? 'text-brand-700 dark:text-brand-400' : 'text-ink-muted',
               )
             }
           >

@@ -8,16 +8,19 @@ import { BudgetView } from '@/components/budget/BudgetDashboard';
 import { TripCard } from '@/components/trips/TripCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { budget, feedItem } from '@/test/fixtures';
+import { ThemeProvider } from '@/theme/ThemeProvider';
 import { MapPinOff } from 'lucide-react';
 
 function wrap(children: ReactNode) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={client}>
-      <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <AuthProvider>{children}</AuthProvider>
-      </MemoryRouter>
-    </QueryClientProvider>,
+    <ThemeProvider>
+      <QueryClientProvider client={client}>
+        <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <AuthProvider>{children}</AuthProvider>
+        </MemoryRouter>
+      </QueryClientProvider>
+    </ThemeProvider>,
   );
 }
 

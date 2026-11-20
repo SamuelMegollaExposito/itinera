@@ -29,28 +29,50 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { CATEGORY_META } from '@/lib/categories';
 import { cn } from '@/lib/cn';
 import { formatMoney } from '@/lib/format';
+import { useTheme } from '@/theme/theme';
 
-/** Two-series colours: a recessive neutral for the plan, the brand teal for real spend. */
-const SERIES = { estimated: '#a8a29e', actual: '#067e74' };
+/**
+ * Chart colours per theme. SVG attributes cannot read Tailwind classes, so the charts take
+ * concrete values: a recessive neutral for the plan, the brand teal for real spend, and
+ * grid/axis inks that match the text tokens of each theme.
+ */
+const CHART_THEME = {
+  light: {
+    estimated: '#a8a29e',
+    actual: '#067e74',
+    grid: '#eeebe8',
+    axis: '#4b5160',
+    tick: '#7d838f',
+    surface: '#ffffff',
+  },
+  dark: {
+    estimated: '#6b7280',
+    actual: '#14b8a6',
+    grid: '#2a2f3a',
+    axis: '#b4bac6',
+    tick: '#868d9a',
+    surface: '#171a21',
+  },
+};
 
 /** Status is a reserved palette and always ships with an icon + label. */
 const STATUS = {
   UNDER_BUDGET: {
     label: 'On track',
     icon: CheckCircle2,
-    tone: 'bg-emerald-50 text-emerald-800 ring-emerald-600/20',
+    tone: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 ring-emerald-600/20',
     bar: 'bg-emerald-500',
   },
   NEAR_LIMIT: {
     label: 'Near the limit',
     icon: AlertTriangle,
-    tone: 'bg-amber-50 text-amber-800 ring-amber-600/25',
+    tone: 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 ring-amber-600/25',
     bar: 'bg-amber-500',
   },
   OVER_BUDGET: {
     label: 'Over budget',
     icon: AlertOctagon,
-    tone: 'bg-rose-50 text-rose-800 ring-rose-600/20',
+    tone: 'bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300 ring-rose-600/20',
     bar: 'bg-rose-600',
   },
 } as const;
@@ -64,7 +86,7 @@ function ChartTooltip({
 }: TooltipProps<number, string> & { currency: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl bg-white px-3 py-2 text-xs shadow-lift ring-1 ring-stone-200">
+    <div className="rounded-xl bg-card px-3 py-2 text-xs shadow-lift ring-1 ring-line">
       {label !== undefined && <p className="mb-1 font-bold text-ink">{label}</p>}
       {payload.map((entry) => (
         <p
@@ -97,7 +119,7 @@ function StatTile({
   hint?: string;
 }) {
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-card ring-1 ring-stone-200/70">
+    <div className="rounded-2xl bg-card p-4 shadow-card ring-1 ring-line/70">
       <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ink-muted">
         <Icon className="h-3.5 w-3.5" aria-hidden /> {label}
       </p>
@@ -119,9 +141,7 @@ function Panel({
   className?: string;
 }) {
   return (
-    <section
-      className={cn('rounded-3xl bg-white p-5 shadow-card ring-1 ring-stone-200/70', className)}
-    >
+    <section className={cn('rounded-3xl bg-card p-5 shadow-card ring-1 ring-line/70', className)}>
       <h3 className="font-extrabold text-ink">{title}</h3>
       {subtitle && <p className="mb-4 text-sm text-ink-muted">{subtitle}</p>}
       {children}
@@ -162,6 +182,7 @@ export function BudgetDashboard({ tripId }: { tripId: string }) {
 }
 
 export function BudgetView({ budget }: { budget: BudgetSummary }) {
+  const chart = CHART_THEME[useTheme().theme];
   const { currency, totals } = budget;
   const status = STATUS[budget.status];
   const usedPercent = Math.round(totals.usedRatio * 100);
@@ -207,7 +228,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
         />
       </div>
 
-      <section className="rounded-3xl bg-white p-5 shadow-card ring-1 ring-stone-200/70">
+      <section className="rounded-3xl bg-card p-5 shadow-card ring-1 ring-line/70">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span
             className={cn(
@@ -222,7 +243,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
           </span>
         </div>
         <div
-          className="h-3 overflow-hidden rounded-full bg-stone-100"
+          className="h-3 overflow-hidden rounded-full bg-subtle"
           role="progressbar"
           aria-valuenow={usedPercent}
           aria-valuemin={0}
@@ -243,8 +264,8 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
                 className={cn(
                   'flex items-start gap-2 rounded-xl px-3 py-2 text-sm font-medium',
                   alert.level === 'danger'
-                    ? 'bg-rose-50 text-rose-800'
-                    : 'bg-amber-50 text-amber-800',
+                    ? 'bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-300'
+                    : 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300',
                 )}
               >
                 {alert.level === 'danger' ? (
@@ -266,11 +287,11 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
         <Panel title="Estimated vs actual" subtitle="By category, in the trip currency">
           <div className="mb-2 flex gap-4 text-xs font-semibold text-ink-soft" aria-hidden>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm" style={{ background: SERIES.estimated }} />{' '}
+              <span className="h-2.5 w-2.5 rounded-sm" style={{ background: chart.estimated }} />{' '}
               Estimated
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm" style={{ background: SERIES.actual }} />{' '}
+              <span className="h-2.5 w-2.5 rounded-sm" style={{ background: chart.actual }} />{' '}
               Actual
             </span>
           </div>
@@ -282,18 +303,18 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
                 barCategoryGap="28%"
                 margin={{ top: 8, right: 4, left: 0, bottom: 0 }}
               >
-                <CartesianGrid vertical={false} stroke="#eeebe8" />
+                <CartesianGrid vertical={false} stroke={chart.grid} />
                 <XAxis
                   dataKey="name"
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 12, fill: '#4b5160' }}
+                  tick={{ fontSize: 12, fill: chart.axis }}
                 />
                 <YAxis
                   tickLine={false}
                   axisLine={false}
                   width={56}
-                  tick={{ fontSize: 11, fill: '#8a909c' }}
+                  tick={{ fontSize: 11, fill: chart.tick }}
                   tickFormatter={money}
                 />
                 <Tooltip
@@ -303,14 +324,14 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
                 <Bar
                   dataKey="estimated"
                   name="Estimated"
-                  fill={SERIES.estimated}
+                  fill={chart.estimated}
                   radius={[4, 4, 0, 0]}
                   maxBarSize={28}
                 />
                 <Bar
                   dataKey="actual"
                   name="Actual"
-                  fill={SERIES.actual}
+                  fill={chart.actual}
                   radius={[4, 4, 0, 0]}
                   maxBarSize={28}
                 />
@@ -331,7 +352,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
                     innerRadius="62%"
                     outerRadius="100%"
                     paddingAngle={2}
-                    stroke="#fff"
+                    stroke={chart.surface}
                     strokeWidth={2}
                   >
                     {withSpend.map((row) => (
@@ -373,18 +394,18 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
           <div className="h-52">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={days} margin={{ top: 16, right: 4, left: 0, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#eeebe8" />
+                <CartesianGrid vertical={false} stroke={chart.grid} />
                 <XAxis
                   dataKey="name"
                   tickLine={false}
                   axisLine={false}
-                  tick={{ fontSize: 12, fill: '#4b5160' }}
+                  tick={{ fontSize: 12, fill: chart.axis }}
                 />
                 <YAxis
                   tickLine={false}
                   axisLine={false}
                   width={56}
-                  tick={{ fontSize: 11, fill: '#8a909c' }}
+                  tick={{ fontSize: 11, fill: chart.tick }}
                   tickFormatter={money}
                 />
                 <Tooltip
@@ -394,7 +415,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
                 <Bar
                   dataKey="projected"
                   name="Projected"
-                  fill={SERIES.actual}
+                  fill={chart.actual}
                   radius={[4, 4, 0, 0]}
                   maxBarSize={44}
                 />
@@ -408,7 +429,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
         <div className="-mx-5 overflow-x-auto px-5">
           <table className="w-full min-w-[520px] text-sm">
             <thead>
-              <tr className="border-b border-stone-200 text-left text-xs font-semibold uppercase tracking-wide text-ink-muted">
+              <tr className="border-b border-line text-left text-xs font-semibold uppercase tracking-wide text-ink-muted">
                 <th className="py-2 pr-2">Category</th>
                 <th className="py-2 text-right">Estimated</th>
                 <th className="py-2 text-right">Actual</th>
@@ -418,7 +439,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
             </thead>
             <tbody>
               {categories.map((row) => (
-                <tr key={row.category} className="border-b border-stone-100 last:border-0">
+                <tr key={row.category} className="border-b border-subtle last:border-0">
                   <td className="py-2 pr-2 font-semibold text-ink">
                     <span
                       className="mr-2 inline-block h-2 w-2 rounded-full"
@@ -433,7 +454,7 @@ export function BudgetView({ budget }: { budget: BudgetSummary }) {
                     className={cn(
                       'py-2 text-right tabular-nums',
                       row.actual > row.estimated * 1.1
-                        ? 'font-bold text-rose-700'
+                        ? 'font-bold text-rose-700 dark:text-rose-300'
                         : 'text-ink-soft',
                     )}
                   >

@@ -1,6 +1,6 @@
 {
   "name": "@itinera/frontend",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Itinera web app: explore, plan and budget trips together.",
   "type": "module",
